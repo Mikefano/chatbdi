@@ -1,0 +1,40 @@
+{
+    "domain": "mars_robots",
+    "default_max_penalty": 3.0,
+    "functors": {
+        "pos": {
+            "at": 1.0,
+            "garbage": 1.5
+        },
+        "at": {
+            "pos": 1.0,
+            "check": 2.0
+        },
+        "garbage": {
+            "burn": 1.0,
+            "take": 1.5,
+            "carry_to": 1.5,
+            "ensure_pick": 1.5
+        },
+        "burn": {
+            "garbage": 1.0
+        },
+        "take": {
+            "garbage": 1.5,
+            "carry_to": 1.0,
+            "ensure_pick": 1.0
+        },
+        "carry_to": {
+            "take": 1.0,
+            "garbage": 1.5
+        },
+        "ensure_pick": {
+            "take": 1.0,
+            "garbage": 1.5
+        },
+        "check": {
+            "at": 2.0
+        },
+        "...": "..."
+    }
+}

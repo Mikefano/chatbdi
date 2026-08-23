@@ -1,0 +1,20 @@
+{
+    "testCases": [
+        {
+            "id": 1,
+            "agent": "insert agent name",
+            "nlInput": "insert natural language input",
+            "expected_nl": "insert what you expect the agent to say in natural language",
+            "LogTranslation": {
+                "directive": "insert the directive that you expect chatBDI to extract",
+                "functor": "insert the functor that you expect chatBDI to extract",
+                "arg0": "insert the first argument that you expect chatBDI to extract",
+                "arg1": "insert the second argument that you expect chatBDI to extract",
+                "arg2": "..."
+            }
+        },
+        {
+            "...": "..."
+        }
+    ]
+}

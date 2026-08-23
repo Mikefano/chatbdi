@@ -1,0 +1,49 @@
+# ChatBDI: Natural Language Interface for Jason MAS
+
+## Overview
+**ChatBDI** is a custom Agent Architecture and framework designed to bridge Large Language Models (LLMs) with Jason Belief-Desire-Intention (BDI) agents. This project enables seamless natural language interaction between human users and Multi-Agent Systems (MAS). The system dynamically translates Natural Language (NL) inputs into structured AgentSpeak/KQML logic, and converts agent logical responses back into natural language.
+
+## Key Features
+
+*   **Bidirectional Translation:** Translates user messages (NL) into logical terms (`nl2kqml`) and formats agent responses (KQML) back into human-readable text (`kqml2nl`).
+*   **Illocutionary Force Classification:** Automatically classifies the intent of user messages into supported illocutionary forces such as `tell`, `askOne`, or `askAll`.
+*   **Context-Aware Embeddings (RAG):** Utilizes an `EmbeddingSpace` mapped directly to each agent's Belief Base and Plan Library. This allows the system to find the nearest semantic examples to the user's input, drastically improving the accuracy of logical generation.
+*   **Flexible LLM Integration:** Supports local embedding and generation models via Ollama, as well as cloud-based providers (OpenAI, Groq, Gemini) through a unified HTTP API approach.
+*   **Robust Automated Evaluation:** Features a comprehensive testing and evaluation pipeline capable of calculating syntactic distances and leveraging an LLM as a judge for semantic accuracy.
+
+## Repository Structure
+
+*   `chatbdi/`: Contains the core architecture.
+    *   `Interpreter.java`: The main agent architecture that intercepts messages and manages the translation cycle.
+    *   `LLM.java`: Provides the API wrapper to communicate with generation and embedding models.
+    *   `ChatUI.java` & `EmbeddingSpace.java`: Manage the user interface and the vector space of the agent's knowledge.
+*   `testing/`: The evaluation and benchmarking suite.
+    *   `Evaluator.java`: Compares generated outputs against a ground truth file, generating detailed CSV and JSON reports based on directive, functor, and argument accuracy.
+    *   `LLMEvaluator.java`: A Singleton class interfacing with a local API (e.g., LM Studio) to evaluate the semantic accuracy of natural language translations.
+*   `r1.asl`, `r2.asl`, `mars.mas2j`: A sample Mars environment implementation where autonomous robots manage garbage, demonstrating the ChatBDI capabilities.
+
+## Agent Configuration
+To utilize ChatBDI, you must declare `chatbdi.Interpreter` as the agent architecture in your `.mas2j` file and provide the required LLM parameters. Example configuration:
+
+```jason
+agents: r1; r2;
+
+user [
+        nl2log_prompt="chatbdi/modelfiles/nl2logPrompt.txt",
+        log2nl_prompt="chatbdi/modelfiles/log2nlPrompt.txt",
+        gen_provider="openai",
+        gen_model="qwen/qwen3-32b",
+        gen_key="insert_key",
+        gen_url="https://api.groq.com/openai/v1/",
+        emb_provider="ollama",
+        emb_model="all-minilm"
+    ] agentArchClass chatbdi.Interpreter;
+```
+
+## Testing & Benchmarking Pipeline
+
+The project includes an automated suite to benchmark the performance of the chosen LLMs:
+1.  **Test Execution:** The `Tester.java` class reads test cases from `truth.json`, simulates message sending via the `Interpreter`, and records translation durations and agent responses.
+2.  **Syntactic Distance:** `Evaluator.java` computes the logical penalty distances between the expected outputs and actual LLM generations. It utilizes `functor_distances.json` to assign semantic proximity weights (e.g., penalizing the confusion between `pos` and `at`).
+3.  **Semantic Evaluation:** The `LLMEvaluator` automatically queries a local LLM Judge to assign an accuracy score to the generated natural language text.
+Once the suite is configured, you can launch the evaluation process directly using the dedicated button in the Chat UI.

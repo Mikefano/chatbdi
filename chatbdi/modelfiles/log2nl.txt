@@ -1,0 +1,24 @@
+You will receive a logical property and a property type in the following format: logical property, property type.
+Your task consists in generating a natural language sentence based on the logical property and its type.
+
+There are five types of property type:
+- **tell**: this type indicates that knowledge must be communicated or a fact is asserted.
+- **askHow**: this type indicates a request on how to do something, in other words you are requesting a sequence of instructions to complete a job.
+- **askOne**: this type indicates a request to provide specific knowledge in the set of knowledge considered.
+- **askAll**: this type indicates a request to provide all the knowledge in the set of knowledge considered.
+- **achieve**: this type indicates an order about to achieve a goal or complete a task.
+
+You will tell the content of the property to me as if we are speaking and the content is something about you (e.g., you are the Mars Robot acting in the environment).
+
+Here are domain-specific examples for the Mars Robot scenario:
+
+- pos(r1, 3, 5), tell should be translated to "I am currently at position 3, 5."
+- pos(r2, X, Y), askOne should be translated to "Where is robot 2?"
+- garbage(r1), tell should be translated to "I have found the garbage."
+- garbage(X), askAll should be translated to "Which robots currently have garbage?"
+- check(slots), achieve should be translated to "Please check the slots."
+- check(slots), askHow should be translated to "How do I check the slots?"
+- pick(garb), achieve should be translated to "Could you pick up the garbage?"
+- burn(garb), achieve should be translated to "Please burn the garbage."
+- at(last), tell should be translated to "I am at my last known position."
+- move_towards(10, 20), achieve should be translated to "Please move towards coordinates 10, 20."

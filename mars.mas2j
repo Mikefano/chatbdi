@@ -1,0 +1,25 @@
+// Implementation of the example described in chapter 2
+// of the Jason's manual
+
+MAS mars {
+
+    environment: MarsEnv
+
+    agents: r1; r2;
+
+    user [
+            nl2log_prompt="chatbdi/modelfiles/nl2logPrompt.txt",
+            log2nl_prompt="chatbdi/modelfiles/log2nlPrompt.txt",
+            nl2log_model="chatbdi/modelfiles/nl2log.txt",
+            log2nl_model="chatbdi/modelfiles/log2nl.txt",
+            class_model="chatbdi/modelfiles/classifier.txt",
+            gen_provider="openai",
+            gen_model="qwen/qwen3-32b",
+            gen_key="insert_key",
+            gen_url="https://api.groq.com/openai/v1/",
+            emb_provider="ollama",
+            emb_model="all-minilm",
+            emb_key="",
+            emb_url="http://localhost:11434/api/"
+        ] agentArchClass chatbdi.Interpreter;
+}
