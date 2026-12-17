@@ -3,3 +3,4 @@ build/
 *.class
 .gradle/
 .DS_Store
+.env
