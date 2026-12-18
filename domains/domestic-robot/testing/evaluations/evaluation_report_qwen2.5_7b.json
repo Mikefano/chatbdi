@@ -1,0 +1,125 @@
+{
+    "evaluatedModel": "qwen2.5:7b",
+    "results": [
+        {
+            "totalDuration": 7723,
+            "expected_args": "soda | L",
+            "actual_args": "soda",
+            "nl2logDuration": 5445,
+            "directiveDistance": 0,
+            "expected_directive": "askOne",
+            "actual_nl": "I have consumed too much soda.",
+            "expected_nl": "The limit for drinking soda is {limit}.",
+            "functorDistance": 3,
+            "argsErrorFlags": [
+                0,
+                1
+            ],
+            "log2nlDuration": 2278,
+            "actual_directive": "askOne",
+            "nl_input": "what is the maximum amount of soda the owner can drink?",
+            "expected_functor": "limit",
+            "actual_functor": "too_much",
+            "totalAccuracy": 0.4285714285714286,
+            "totalDistance": 4,
+            "semanticAccuracy": 0,
+            "test_id": 1
+        },
+        {
+            "totalDuration": 8471,
+            "expected_args": "S",
+            "actual_args": "beer | fridge",
+            "nl2logDuration": 6163,
+            "directiveDistance": 0,
+            "expected_directive": "askOne",
+            "actual_nl": "The beer is available in the fridge.",
+            "expected_nl": "The current status of the fridge is {status}.",
+            "functorDistance": 3,
+            "argsErrorFlags": [
+                1,
+                1
+            ],
+            "log2nlDuration": 2308,
+            "actual_directive": "askOne",
+            "nl_input": "what is the current status of the fridge?",
+            "expected_functor": "fridge_status",
+            "actual_functor": "available",
+            "totalAccuracy": 0.2857142857142857,
+            "totalDistance": 5,
+            "semanticAccuracy": 0,
+            "test_id": 2
+        },
+        {
+            "totalDuration": 6301,
+            "expected_args": "broken",
+            "actual_args": "robot | fridge",
+            "nl2logDuration": 6301,
+            "directiveDistance": 0,
+            "expected_directive": "tell",
+            "actual_nl": "null",
+            "expected_nl": "",
+            "functorDistance": 3,
+            "argsErrorFlags": [
+                1,
+                1
+            ],
+            "log2nlDuration": 0,
+            "actual_directive": "tell",
+            "nl_input": "attention, the fridge is now broken.",
+            "expected_functor": "fridge_status",
+            "actual_functor": "at",
+            "totalAccuracy": 0.2857142857142857,
+            "totalDistance": 5,
+            "semanticAccuracy": 0,
+            "test_id": 3
+        },
+        {
+            "totalDuration": 9627,
+            "expected_args": "soda",
+            "actual_args": "soda | 0",
+            "nl2logDuration": 7423,
+            "directiveDistance": 0,
+            "expected_directive": "askOne",
+            "actual_nl": "I have no soda in stock.",
+            "expected_nl": "Yes, the soda is currently out of stock.",
+            "functorDistance": 3,
+            "argsErrorFlags": [
+                0,
+                1
+            ],
+            "log2nlDuration": 2204,
+            "actual_directive": "askOne",
+            "nl_input": "is it true that the soda is out of stock?",
+            "expected_functor": "out_of_stock",
+            "actual_functor": "stock",
+            "totalAccuracy": 0.4285714285714286,
+            "totalDistance": 4,
+            "semanticAccuracy": 0,
+            "test_id": 4
+        },
+        {
+            "totalDuration": 7388,
+            "expected_args": "sorry_out_of_stock",
+            "actual_args": "beer | 5",
+            "nl2logDuration": 7388,
+            "directiveDistance": 0,
+            "expected_directive": "tell",
+            "actual_nl": "null",
+            "expected_nl": "",
+            "functorDistance": 3,
+            "argsErrorFlags": [
+                1,
+                1
+            ],
+            "log2nlDuration": 0,
+            "actual_directive": "tell",
+            "nl_input": "message for you: sorry, but we are out of stock.",
+            "expected_functor": "msg",
+            "actual_functor": "stock",
+            "totalAccuracy": 0.2857142857142857,
+            "totalDistance": 5,
+            "semanticAccuracy": 0,
+            "test_id": 5
+        }
+    ]
+}

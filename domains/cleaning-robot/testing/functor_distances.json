@@ -1,0 +1,51 @@
+{
+    "domain": "cleaning_robots",
+    "default_max_penalty": 3.0,
+    "functors": {
+        "status": {
+            "battery_level": 2.0,
+            "max_temperature": 2.0
+        },
+        "battery_level": {
+            "max_temperature": 1.5
+        },
+        "pos": {
+            "at": 1.0,
+            "garbage": 1.5,
+            "known_obstacle": 1.5,
+            "priority_zone": 1.5
+        },
+        "at": {
+            "known_obstacle": 2.0,
+            "priority_zone": 2.0
+        },
+        "priority_zone": {
+            "known_obstacle": 1.0,
+            "garbage": 2.0
+        },
+        "known_obstacle": {
+            "garbage": 2.0
+        },
+        "garbage": {
+            "total_burned": 1.5
+        },
+        "burn": {
+            "garbage": 1.0
+        },
+        "take": {
+            "garbage": 1.5,
+            "carry_to": 1.0,
+            "ensure_pick": 1.0
+        },
+        "carry_to": {
+            "garbage": 1.5,
+            "ensure_pick": 1.0
+        },
+        "ensure_pick": {
+            "garbage": 1.5
+        },
+        "check": {
+            "at": 2.0
+        }
+    }
+}

@@ -179,7 +179,7 @@ public class Tester {
             interpreter.logWarning("[TESTER] Model name is null, using 'unknown' as default.");
             safeModelName = "unknown";
         } else {
-            safeModelName = modelName.replace("/", "_");
+            safeModelName = modelName.replaceAll("[^a-zA-Z0-9._-]", "_");
         }
         
         // Append the model name before the extension

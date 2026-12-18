@@ -24,7 +24,7 @@ task run (type: JavaExec, dependsOn: 'classes') {
     group ' Jason'
     mainClass = 'jason.infra.local.RunLocalMAS'
 
-    args = ['mars.mas2j'] 
+    args = ['resourceCollection.mas2j'] 
     
     classpath sourceSets.main.runtimeClasspath
 }
@@ -38,6 +38,7 @@ sourceSets {
     main {
         java {
             srcDir '.'
+            srcDir '../../interpreter/src/agt'
         }
     }
 }

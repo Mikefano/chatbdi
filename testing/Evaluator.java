@@ -21,10 +21,12 @@ public class Evaluator {
      * @param args command-line arguments (not used)
      */
     public static void main(String[] args) {
-        String truthPath = "truth.json";
-        String resultsFolder = "results";
-        String outputFolder = "evaluations";
-        String functorDistPath = "functor_distances.json";
+        Path baseDir = args.length > 0 ? Path.of(args[0]) : Path.of(".");
+
+        String truthPath       = baseDir.resolve("truth.json").toString();
+        String resultsFolder   = baseDir.resolve("results").toString();
+        String outputFolder    = baseDir.resolve("evaluations").toString();
+        String functorDistPath = baseDir.resolve("functor_distances.json").toString();
 
         System.out.println("[EVALUATOR] Starting benchmark evaluation (Distances, Accuracy & LLM Judge)...");
 

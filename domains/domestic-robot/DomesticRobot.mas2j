@@ -1,7 +1,5 @@
 /* Jason Project
-
    See Prometheus specification in doc folder
-
 */
 
 MAS domestic_robot {
@@ -10,7 +8,7 @@ MAS domestic_robot {
             owner;
             supermarket;
 
-            user user.asl [
+            user [
                 nl2log_prompt =     "../../interpreter/src/agt/chatbdi/modelfiles/nl2logPrompt.txt",
                 log2nl_prompt =     "../../interpreter/src/agt/chatbdi/modelfiles/log2nlPrompt.txt",
                 nl2log_model =      "../../interpreter/src/agt/chatbdi/modelfiles/nl2log.txt",

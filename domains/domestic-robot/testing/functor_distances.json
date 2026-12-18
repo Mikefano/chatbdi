@@ -1,0 +1,59 @@
+{
+    "domain": "domestic_robot",
+    "default_max_penalty": 3.0,
+    "functors": {
+        "at": {},
+        "available": {
+            "out_of_stock": 1.0,
+            "fridge_status": 1.5,
+            "order": 2.0
+        },
+        "battery_level": {
+            "cleaning_mode": 2.0
+        },
+        "cleaning_mode": {
+            "battery_level": 2.0,
+            "current_game": 2.5
+        },
+        "current_game": {
+            "headset_volume": 1.5,
+            "cleaning_mode": 2.5
+        },
+        "fridge_status": {
+            "available": 1.5,
+            "out_of_stock": 1.5
+        },
+        "headset_volume": {
+            "current_game": 1.5
+        },
+        "last_order_id": {
+            "order": 1.0,
+            "time": 2.5
+        },
+        "limit": {
+            "too_much": 1.0,
+            "order": 2.0
+        },
+        "msg": {
+            "out_of_stock": 2.0
+        },
+        "order": {
+            "last_order_id": 1.0,
+            "available": 2.0,
+            "limit": 2.0,
+            "out_of_stock": 2.0
+        },
+        "out_of_stock": {
+            "available": 1.0,
+            "fridge_status": 1.5,
+            "msg": 2.0,
+            "order": 2.0
+        },
+        "time": {
+            "last_order_id": 2.5
+        },
+        "too_much": {
+            "limit": 1.0
+        }
+    }
+}

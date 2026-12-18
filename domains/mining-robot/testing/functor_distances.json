@@ -1,0 +1,86 @@
+{
+    "domain": "mining_robots",
+    "default_max_penalty": 3.0,
+    "functors": {
+        "assigned_zone": {
+            "known_deposit": 1.5,
+            "pos": 1.5,
+            "my_pos": 2.0
+        },
+        "building_finished": {
+            "construction_phase": 1.0,
+            "structural_integrity": 1.5,
+            "status": 2.0
+        },
+        "cargo_load": {
+            "energy_shield": 2.0,
+            "found": 2.0,
+            "tool_equipped": 2.0
+        },
+        "checking_cells": {
+            "status": 1.5,
+            "found": 2.0
+        },
+        "construction_phase": {
+            "building_finished": 1.0,
+            "status": 2.0,
+            "structural_integrity": 2.0
+        },
+        "energy_shield": {
+            "cargo_load": 2.0,
+            "status": 2.0,
+            "structural_integrity": 2.0
+        },
+        "enough": {
+            "resource_needed": 1.0,
+            "found": 1.5
+        },
+        "found": {
+            "enough": 1.5,
+            "known_deposit": 1.5,
+            "resource_needed": 1.5,
+            "cargo_load": 2.0,
+            "checking_cells": 2.0
+        },
+        "known_deposit": {
+            "assigned_zone": 1.5,
+            "found": 1.5,
+            "pos": 1.5,
+            "my_pos": 2.0,
+            "resource_needed": 2.0
+        },
+        "msg": {
+            "status": 2.0
+        },
+        "my_pos": {
+            "pos": 1.0,
+            "assigned_zone": 2.0,
+            "known_deposit": 2.0
+        },
+        "pos": {
+            "my_pos": 1.0,
+            "assigned_zone": 1.5,
+            "known_deposit": 1.5
+        },
+        "resource_needed": {
+            "enough": 1.0,
+            "found": 1.5,
+            "known_deposit": 2.0
+        },
+        "status": {
+            "checking_cells": 1.5,
+            "building_finished": 2.0,
+            "construction_phase": 2.0,
+            "energy_shield": 2.0,
+            "msg": 2.0
+        },
+        "structural_integrity": {
+            "building_finished": 1.5,
+            "construction_phase": 2.0,
+            "energy_shield": 2.0
+        },
+        "tool_equipped": {
+            "cargo_load": 2.0
+        }
+    }
+}

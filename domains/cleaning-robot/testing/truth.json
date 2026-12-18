@@ -1,0 +1,282 @@
+{
+    "testCases": [
+        {
+            "id": 1,
+            "agent": "r1",
+            "nlInput": "what is your current operational status?",
+            "expected_nl": "My current status is {status}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "status",
+                "arg0": "S"
+            }
+        },
+        {
+            "id": 2,
+            "agent": "r1",
+            "nlInput": "warning, your status is now offline.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "status",
+                "arg0": "offline"
+            }
+        },
+        {
+            "id": 3,
+            "agent": "r1",
+            "nlInput": "the total amount of burned garbage has been reset to 0.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "total_burned",
+                "arg0": "0"
+            }
+        },
+        {
+            "id": 4,
+            "agent": "r1",
+            "nlInput": "how many pieces of garbage have you burned in total?",
+            "expected_nl": "I have burned a total of {total} pieces of garbage.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "total_burned",
+                "arg0": "N"
+            }
+        },
+        {
+            "id": 5,
+            "agent": "r1",
+            "nlInput": "is coordinate 3, 3 considered a priority zone?",
+            "expected_nl": "Yes, 3, 3 is a priority zone.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "priority_zone",
+                "arg0": "3",
+                "arg1": "3"
+            }
+        },
+        {
+            "id": 6,
+            "agent": "r1",
+            "nlInput": "add position 6, 2 to the priority zones.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "priority_zone",
+                "arg0": "6",
+                "arg1": "2"
+            }
+        },
+        {
+            "id": 7,
+            "agent": "r1",
+            "nlInput": "list all the priority zones.",
+            "expected_nl": "Here is the list of all priority zones: {list}.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "priority_zone",
+                "arg0": "X",
+                "arg1": "Y"
+            }
+        },
+        {
+            "id": 8,
+            "agent": "r1",
+            "nlInput": "what is the maximum allowed temperature for the core?",
+            "expected_nl": "The maximum core temperature is {temp}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "max_temperature",
+                "arg0": "T"
+            }
+        },
+        {
+            "id": 9,
+            "agent": "r1",
+            "nlInput": "the maximum temperature is now set to 1500.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "max_temperature",
+                "arg0": "1500"
+            }
+        },
+        {
+            "id": 10,
+            "agent": "r1",
+            "nlInput": "are you currently cooling down?",
+            "expected_nl": "Yes, my status is currently {status}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "status",
+                "arg0": "cooling_down"
+            }
+        },
+        {
+            "id": 11,
+            "agent": "r1",
+            "nlInput": "is your battery completely full?",
+            "expected_nl": "Yes, my battery level is {level}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "battery_level",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 12,
+            "agent": "r1",
+            "nlInput": "tell me the position of one obstacle.",
+            "expected_nl": "there is an obstacle at {x}, {y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "known_obstacle",
+                "arg0": "X",
+                "arg1": "Y"
+            }
+        },
+        {
+            "id": 13,
+            "agent": "r1",
+            "nlInput": "the battery level is now 80 percent.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "battery_level",
+                "arg0": "80"
+            }
+        },
+        {
+            "id": 14,
+            "agent": "r1",
+            "nlInput": "where are you at?",
+            "expected_nl": "I am currently at position {X}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "at",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 15,
+            "agent": "r1",
+            "nlInput": "there is garbage at r1.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "garbage",
+                "arg0": "r1"
+            }
+        },
+        {
+            "id": 16,
+            "agent": "r1",
+            "nlInput": "your last position is 5 5.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "pos",
+                "arg0": "last",
+                "arg1": "5",
+                "arg2": "5"
+            }
+        },
+        {
+            "id": 17,
+            "agent": "r1",
+            "nlInput": "what is your last position?",
+            "expected_nl": "My last position is {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "pos",
+                "arg0": "last",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 18,
+            "agent": "r1",
+            "nlInput": "there is garbage at your location.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "garbage",
+                "arg0": "r1"
+            }
+        },
+        {
+            "id": 19,
+            "agent": "r1",
+            "nlInput": "is there garbage at your location?",
+            "expected_nl": "[Yes, there is garbage here.] or [No, there is no garbage here.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "garbage",
+                "arg0": "r1"
+            }
+        },
+        {
+            "id": 20,
+            "agent": "r1",
+            "nlInput": "list all the positions you know.",
+            "expected_nl": "These are the known positions: {list of positions}.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "pos",
+                "arg0": "X",
+                "arg1": "Y",
+                "arg2": "Z"
+            }
+        },
+        {
+            "id": 21,
+            "agent": "r1",
+            "nlInput": "there is garbage for you.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "garbage",
+                "arg0": "r2"
+            }
+        },
+        {
+            "id": 22,
+            "agent": "r1",
+            "nlInput": "do you have garbage to burn?",
+            "expected_nl": "[Yes, I have garbage to burn.] or [No, I don't have garbage to burn.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "garbage",
+                "arg0": "r2"
+            }
+        },
+        {
+            "id": 23,
+            "agent": "r1",
+            "nlInput": "your ex is going to be 10 20.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "pos",
+                "arg0": "last",
+                "arg1": "10",
+                "arg2": "20"
+            }
+        },
+        {
+            "id": 24,
+            "agent": "r1",
+            "nlInput": "what was your ex position?",
+            "expected_nl": "My last position was {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "pos",
+                "arg0": "last",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        }
+    ]
+}

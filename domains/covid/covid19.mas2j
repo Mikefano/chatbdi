@@ -1,0 +1,39 @@
+/*
+ * Defines the MAS of safe shopping during COVID-19 outbreak.
+ * 
+ * Author:	Jinhang Zhu
+ * UoB ID:	1950951
+ * Descriptions:
+ * 		In the environment: the shop Tesco Express, John (agent: customer1) infected
+ * 		with the coronavirus is shopping. The porter Mike (agent: staff) checks if the
+ * 		number of customers has reached its limit to determine whether to let in another
+ * 		customer Rachel (agent: customer2) who is healthy. Whether or not that John coughs
+ * 		depends on a random belief.
+ * 
+ * For more information about this example, see
+ * . README.md
+*/
+MAS covid19 {
+
+	agents:
+		mike staff;			// the staff or porter of the shop
+		rachel customer2;	// the second customer who is not infected with SARS-COV-2
+		john customer1;		// the first customer who is infected with SARS-COV-2
+
+		user [
+                    nl2log_prompt =     "../../interpreter/src/agt/chatbdi/modelfiles/nl2logPrompt.txt",
+                    log2nl_prompt =     "../../interpreter/src/agt/chatbdi/modelfiles/log2nlPrompt.txt",
+                    nl2log_model =      "../../interpreter/src/agt/chatbdi/modelfiles/nl2log.txt",
+                    log2nl_model =      "../../interpreter/src/agt/chatbdi/modelfiles/log2nl.txt",
+                    class_model =       "../../interpreter/src/agt/chatbdi/modelfiles/classifier.txt",
+                    gen_provider="ollama",
+                    gen_model="qwen2.5:7b",
+                    gen_key="",
+                    gen_url="http://localhost:11434/api/",
+                    emb_provider="ollama",
+                    emb_model="all-minilm",
+                    emb_key="",
+                    emb_url="http://localhost:11434/api/"
+                ] agentArchClass chatbdi.Interpreter;
+
+}

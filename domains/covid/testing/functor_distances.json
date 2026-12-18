@@ -1,0 +1,98 @@
+{
+    "domain": "covid",
+    "default_max_penalty": 3.0,
+    "functors": {
+        "another_request": {
+            "wantin": 1.0,
+            "wait": 1.5,
+            "porter": 2.0
+        },
+        "bel_cough": {
+            "thresh_cough": 1.0,
+            "hear_cough": 1.5,
+            "infected": 2.0,
+            "thresh_social_distancing": 2.0
+        },
+        "entered": {
+            "finish_shopping": 1.0,
+            "now": 1.5,
+            "wantin": 1.5,
+            "wait": 2.0
+        },
+        "finish_shopping": {
+            "entered": 1.0,
+            "now": 1.5,
+            "wantin": 2.0
+        },
+        "hear_cough": {
+            "bel_cough": 1.5,
+            "infected": 1.5,
+            "potential_threat": 1.5,
+            "infect": 2.0,
+            "thresh_cough": 2.0
+        },
+        "infect": {
+            "infected": 1.0,
+            "potential_threat": 1.0,
+            "sanitation": 1.5,
+            "hear_cough": 2.0
+        },
+        "infected": {
+            "infect": 1.0,
+            "hear_cough": 1.5,
+            "potential_threat": 1.5,
+            "bel_cough": 2.0
+        },
+        "limit": {
+            "now": 1.0,
+            "thresh_social_distancing": 2.0
+        },
+        "now": {
+            "limit": 1.0,
+            "entered": 1.5,
+            "finish_shopping": 1.5
+        },
+        "porter": {
+            "predecessor": 1.0,
+            "another_request": 2.0
+        },
+        "potential_threat": {
+            "infect": 1.0,
+            "hear_cough": 1.5,
+            "infected": 1.5,
+            "sanitation": 1.5
+        },
+        "predecessor": {
+            "porter": 1.0,
+            "wait": 1.5,
+            "wantin": 2.0
+        },
+        "sanitation": {
+            "infect": 1.5,
+            "potential_threat": 1.5
+        },
+        "thresh_cough": {
+            "bel_cough": 1.0,
+            "thresh_social_distancing": 1.5,
+            "hear_cough": 2.0
+        },
+        "thresh_social_distancing": {
+            "thresh_cough": 1.5,
+            "bel_cough": 2.0,
+            "limit": 2.0
+        },
+        "wait": {
+            "another_request": 1.5,
+            "predecessor": 1.5,
+            "wantin": 1.5,
+            "entered": 2.0
+        },
+        "wantin": {
+            "another_request": 1.0,
+            "entered": 1.5,
+            "wait": 1.5,
+            "finish_shopping": 2.0,
+            "predecessor": 2.0
+        }
+    }
+}

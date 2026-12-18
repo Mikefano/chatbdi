@@ -1,0 +1,23 @@
+MAS resourceCollection {
+    environment: env.planetEnv
+
+    agents:
+        col #3;
+        builder;
+
+        user [
+                    nl2log_prompt =     "../../interpreter/src/agt/chatbdi/modelfiles/nl2logPrompt.txt",
+                    log2nl_prompt =     "../../interpreter/src/agt/chatbdi/modelfiles/log2nlPrompt.txt",
+                    nl2log_model =      "../../interpreter/src/agt/chatbdi/modelfiles/nl2log.txt",
+                    log2nl_model =      "../../interpreter/src/agt/chatbdi/modelfiles/log2nl.txt",
+                    class_model =       "../../interpreter/src/agt/chatbdi/modelfiles/classifier.txt",
+                    gen_provider="ollama",
+                    gen_model="qwen2.5:7b",
+                    gen_key="",
+                    gen_url="http://localhost:11434/api/",
+                    emb_provider="ollama",
+                    emb_model="all-minilm",
+                    emb_key="",
+                    emb_url="http://localhost:11434/api/"
+                ] agentArchClass chatbdi.Interpreter;
+}

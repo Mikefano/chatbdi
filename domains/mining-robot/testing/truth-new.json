@@ -1,0 +1,350 @@
+{
+    "testCases": [
+        {
+            "id": 1,
+            "agent": "col2",
+            "nlInput": "which kind of resource are you looking for?",
+            "expected_nl": "I am currently looking for resource {resource}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "resource_needed",
+                "arg0": "R"
+            }
+        },
+        {
+            "id": 2,
+            "agent": "col3",
+            "nlInput": "in which cell of the grid are you standing?",
+            "expected_nl": "I am at {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "my_pos",
+                "arg0": "X",
+                "arg1": "Y"
+            }
+        },
+        {
+            "id": 3,
+            "agent": "col2",
+            "nlInput": "where is the builder located?",
+            "expected_nl": "The builder is located at {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "pos",
+                "arg0": "boss",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 4,
+            "agent": "col3",
+            "nlInput": "are you still searching the grid for resources?",
+            "expected_nl": "[Yes, I am still checking cells.] or [No, I am not checking cells right now.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "checking_cells"
+            }
+        },
+        {
+            "id": 5,
+            "agent": "col2",
+            "nlInput": "which resource have you spotted in your current cell?",
+            "expected_nl": "[I have found resource {resource}.] or [I have not found any resource.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "found",
+                "arg0": "R"
+            }
+        },
+        {
+            "id": 6,
+            "agent": "builder",
+            "nlInput": "has a unit of resource 1 just been delivered to the site, and with which id?",
+            "expected_nl": "[Yes, a unit of resource 1 with id {id} has been delivered.] or [No, no unit of resource 1 has been delivered.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "new_resource",
+                "arg0": "1",
+                "arg1": "ID"
+            }
+        },
+        {
+            "id": 7,
+            "agent": "col2",
+            "nlInput": "there is a mine at 5, 6.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "pos",
+                "arg0": "mine",
+                "arg1": "5",
+                "arg2": "6"
+            }
+        },
+        {
+            "id": 8,
+            "agent": "col2",
+            "nlInput": "where is the mine you know about?",
+            "expected_nl": "The mine is located at 5, 6.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "pos",
+                "arg0": "mine",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 9,
+            "agent": "col3",
+            "nlInput": "you are standing on a mine of type 3.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "found",
+                "arg0": "3"
+            }
+        },
+        {
+            "id": 10,
+            "agent": "col3",
+            "nlInput": "do you see resource 3 where you are?",
+            "expected_nl": "Yes, I have found resource 3.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "found",
+                "arg0": "3"
+            }
+        },
+        {
+            "id": 11,
+            "agent": "builder",
+            "nlInput": "a unit of resource 3 with id 99 has been delivered to the site.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "new_resource",
+                "arg0": "3",
+                "arg1": "99"
+            }
+        },
+        {
+            "id": 12,
+            "agent": "col2",
+            "nlInput": "tell me every position you know.",
+            "expected_nl": "Here are all the known positions: boss at 15, 15 and mine at 5, 6.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "pos",
+                "arg0": "P",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 13,
+            "agent": "col3",
+            "nlInput": "is the construction over?",
+            "expected_nl": "[Yes, the building is finished.] or [No, the building is not finished yet.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "building_finished"
+            }
+        },
+        {
+            "id": 14,
+            "agent": "builder",
+            "nlInput": "tell me all the resources that have been delivered to the site.",
+            "expected_nl": "Here are the resources delivered to the site: {list of resources}.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "new_resource",
+                "arg0": "R",
+                "arg1": "ID"
+            }
+        },
+        {
+            "id": 15,
+            "agent": "builder",
+            "nlInput": "which resource is currently needed?",
+            "expected_nl": "The currently needed resource type is {resource_type}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "resource_needed",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 16,
+            "agent": "col1",
+            "nlInput": "what is your current position?",
+            "expected_nl": "My current position is {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "my_pos",
+                "arg0": "X",
+                "arg1": "Y"
+            }
+        },
+        {
+            "id": 17,
+            "agent": "col1",
+            "nlInput": "have you found 1?",
+            "expected_nl": "[Yes, I have found resource 1.] or [No, I have not found resource 1.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "found",
+                "arg0": "1"
+            }
+        },
+        {
+            "id": 18,
+            "agent": "col1",
+            "nlInput": "the position of the boss is 15, 15.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "pos",
+                "arg0": "boss",
+                "arg1": "15",
+                "arg2": "15"
+            }
+        },
+        {
+            "id": 19,
+            "agent": "builder",
+            "nlInput": "we have enough of 2.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "enough",
+                "arg0": "2"
+            }
+        },
+        {
+            "id": 20,
+            "agent": "col1",
+            "nlInput": "tell me all the known positions.",
+            "expected_nl": "Here are all the known positions: {list of positions}.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "pos",
+                "arg0": "P",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 21,
+            "agent": "col1",
+            "nlInput": "where is the boss located?",
+            "expected_nl": "The boss is located at {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "pos",
+                "arg0": "boss",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 22,
+            "agent": "col1",
+            "nlInput": "list all the things you have found.",
+            "expected_nl": "Here is the list of all the resources I have found: {list of resources}.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "found",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 23,
+            "agent": "builder",
+            "nlInput": "do we have enough of 3?",
+            "expected_nl": "[Yes, we have enough of resource 3.] or [No, we do not have enough of resource 3.]",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "enough",
+                "arg0": "3"
+            }
+        },
+        {
+            "id": 24,
+            "agent": "builder",
+            "nlInput": "tell me all the resources needed",
+            "expected_nl": "Here are the resources currently needed: {list of resources}.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "resource_needed",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 25,
+            "agent": "col1",
+            "nlInput": "are you checking cells?",
+            "expected_nl": "Yes, I am currently checking cells.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "checking_cells"
+            }
+        },
+        {
+            "id": 26,
+            "agent": "builder",
+            "nlInput": "the building is now finished.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "building_finished"
+            }
+        },
+        {
+            "id": 27,
+            "agent": "builder",
+            "nlInput": "is the building completely finished?",
+            "expected_nl": "Yes, the building is finished.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "building_finished"
+            }
+        },
+        {
+            "id": 28,
+            "agent": "col1",
+            "nlInput": "I found 2.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "found",
+                "arg0": "2"
+            }
+        },
+        {
+            "id": 29,
+            "agent": "col1",
+            "nlInput": "where is the back position located?",
+            "expected_nl": "The back position is located at {X}, {Y}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "pos",
+                "arg0": "back",
+                "arg1": "X",
+                "arg2": "Y"
+            }
+        },
+        {
+            "id": 30,
+            "agent": "builder",
+            "nlInput": "we have enough of 1.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "enough",
+                "arg0": "1"
+            }
+        }
+    ]
+}

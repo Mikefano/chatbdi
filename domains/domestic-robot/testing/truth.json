@@ -1,0 +1,277 @@
+{
+    "testCases": [
+        {
+            "id": 1,
+            "agent": "robot",
+            "nlInput": "what is the maximum amount of soda the owner can drink?",
+            "expected_nl": "The limit for drinking soda is {limit}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "limit",
+                "arg0": "soda",
+                "arg1": "L"
+            }
+        },
+        {
+            "id": 2,
+            "agent": "robot",
+            "nlInput": "what is the current status of the fridge?",
+            "expected_nl": "The current status of the fridge is {status}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "fridge_status",
+                "arg0": "S"
+            }
+        },
+        {
+            "id": 3,
+            "agent": "robot",
+            "nlInput": "attention, the fridge is now broken.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "fridge_status",
+                "arg0": "broken"
+            }
+        },
+        {
+            "id": 4,
+            "agent": "robot",
+            "nlInput": "is it true that the soda is out of stock?",
+            "expected_nl": "Yes, the soda is currently out of stock.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "out_of_stock",
+                "arg0": "soda"
+            }
+        },
+        {
+            "id": 5,
+            "agent": "robot",
+            "nlInput": "message for you: sorry, but we are out of stock.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "msg",
+                "arg0": "sorry_out_of_stock"
+            }
+        },
+        {
+            "id": 6,
+            "agent": "robot",
+            "nlInput": "the beer is out of stock.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "out_of_stock",
+                "arg0": "beer"
+            }
+        },
+        {
+            "id": 7,
+            "agent": "robot",
+            "nlInput": "what is your current battery level?",
+            "expected_nl": "My current battery level is {level}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "battery_level",
+                "arg0": "L"
+            }
+        },
+        {
+            "id": 8,
+            "agent": "robot",
+            "nlInput": "warning, your battery level is now 15.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "battery_level",
+                "arg0": "15"
+            }
+        },
+        {
+            "id": 9,
+            "agent": "robot",
+            "nlInput": "is the cleaning mode currently on?",
+            "expected_nl": "The cleaning mode is currently {state}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "cleaning_mode",
+                "arg0": "State"
+            }
+        },
+        {
+            "id": 10,
+            "agent": "robot",
+            "nlInput": "the current game is now Cyberpunk.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "current_game",
+                "arg0": "Cyberpunk"
+            }
+        },
+        {
+            "id": 11,
+            "agent": "robot",
+            "nlInput": "set the headset volume to 50.",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "headset_volume",
+                "arg0": "50"
+            }
+        },
+        {
+            "id": 12,
+            "agent": "robot",
+            "nlInput": "what is the limit for beer?",
+            "expected_nl": "The limit for drinking beer is 10.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "limit",
+                "arg0": "beer",
+                "arg1": "X"
+            }
+        },
+        {
+            "id": 13,
+            "agent": "robot",
+            "nlInput": "were too many beers drunk today?",
+            "expected_nl": "yes the owner had too many beers today.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "too_much",
+                "arg0": "beer"
+            }
+        },
+        {
+            "id": 14,
+            "agent": "robot",
+            "nlInput": "is there any beer in the fridge?",
+            "expected_nl": "yes, there is beer in the fridge.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "available",
+                "arg0": "beer",
+                "arg1": "fridge"
+            }
+        },
+        {
+            "id": 15,
+            "agent": "robot",
+            "nlInput": "what time is it?",
+            "expected_nl": "The current time is {time}.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "time",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 16,
+            "agent": "robot",
+            "nlInput": "the limit for beer is now 5",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "limit",
+                "arg0": "beer",
+                "arg1": "5"
+            }
+        },
+        {
+            "id": 17,
+            "agent": "robot",
+            "nlInput": "what are all the things available in the fridge?",
+            "expected_nl": "there is beer in the fridge",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "available",
+                "arg0": "X",
+                "arg1": "fridge"
+            }
+        },
+        {
+            "id": 18,
+            "agent": "robot",
+            "nlInput": "what is the last order id?",
+            "expected_nl": "The id of the last processed order is 3.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "last_order_id",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 19,
+            "agent": "robot",
+            "nlInput": "the last order id is 3",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "last_order_id",
+                "arg0": "3"
+            }
+        },
+        {
+            "id": 20,
+            "agent": "robot",
+            "nlInput": "tell me all the things that were ordered with the quantity of 5",
+            "expected_nl": "beer was ordered with the quantity of 5.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "order",
+                "arg0": "X",
+                "arg1": "5"
+            }
+        },
+        {
+            "id": 21,
+            "agent": "robot",
+            "nlInput": "where are you at?",
+            "expected_nl": "I am currently at the owner position.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "at",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 22,
+            "agent": "robot",
+            "nlInput": "tell me all the things with the limit of 5",
+            "expected_nl": "The things with the limit of 5 are: beer.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "limit",
+                "arg0": "X",
+                "arg1": "5"
+            }
+        },
+        {
+            "id": 23,
+            "agent": "robot",
+            "nlInput": "there is wather in the fridge",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "available",
+                "arg0": "water",
+                "arg1": "fridge"
+            }
+        },
+        {
+            "id": 24,
+            "agent": "robot",
+            "nlInput": "there is pasta in the fridge?",
+            "expected_nl": "no there is no pasta in the fridge.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "available",
+                "arg0": "pasta",
+                "arg1": "fridge"
+            }
+        }
+    ]
+}

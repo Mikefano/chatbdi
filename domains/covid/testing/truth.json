@@ -1,0 +1,319 @@
+{
+    "testCases": [
+        {
+            "id": 1,
+            "agent": "john",
+            "nlInput": "are you infected?",
+            "expected_nl": "Yes, I am infected with coronavirus.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "infected",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 2,
+            "agent": "john",
+            "nlInput": "what is your cough threshold?",
+            "expected_nl": "My threshold for coughing is 0.5.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "thresh_cough",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 3,
+            "agent": "john",
+            "nlInput": "who is the porter of the shop?",
+            "expected_nl": "The porter is mike.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "porter",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 4,
+            "agent": "mike",
+            "nlInput": "what is the limit of people in the shop?",
+            "expected_nl": "The limit of people is 2.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "limit",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 5,
+            "agent": "mike",
+            "nlInput": "how many customers are there now?",
+            "expected_nl": "There is 1 customer now.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "now",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 6,
+            "agent": "mike",
+            "nlInput": "who is the predecessor?",
+            "expected_nl": "The predecessor is john.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "predecessor",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 7,
+            "agent": "mike",
+            "nlInput": "does tescoExpress need sanitation?",
+            "expected_nl": "Yes, tescoExpress needs sanitation.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "sanitation",
+                "arg0": "tescoExpress"
+            }
+        },
+        {
+            "id": 8,
+            "agent": "rachel",
+            "nlInput": "what is the social distancing threshold?",
+            "expected_nl": "The social distancing threshold is 0.5.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "thresh_social_distancing",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 9,
+            "agent": "john",
+            "nlInput": "how much do you believe you need to cough?",
+            "expected_nl": "My belief of coughing is 1.0.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "bel_cough",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 10,
+            "agent": "mike",
+            "nlInput": "from now on the limit is 5",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "limit",
+                "arg0": "5"
+            }
+        },
+        {
+            "id": 11,
+            "agent": "mike",
+            "nlInput": "there are currently 2 people in the shop",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "now",
+                "arg0": "2"
+            }
+        },
+        {
+            "id": 12,
+            "agent": "rachel",
+            "nlInput": "the porter is now john",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "porter",
+                "arg0": "john"
+            }
+        },
+        {
+            "id": 13,
+            "agent": "rachel",
+            "nlInput": "the social distancing threshold is now 0.8",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "thresh_social_distancing",
+                "arg0": "0.8"
+            }
+        },
+        {
+            "id": 14,
+            "agent": "john",
+            "nlInput": "you are infected with the flu",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "infected",
+                "arg0": "flu"
+            }
+        },
+        {
+            "id": 15,
+            "agent": "rachel",
+            "nlInput": "someone infected tescoExpress with coronavirus",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "infect",
+                "arg0": "tescoExpress",
+                "arg1": "coronavirus"
+            }
+        },
+        {
+            "id": 16,
+            "agent": "rachel",
+            "nlInput": "there is a potential threat of coronavirus in tescoExpress",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "potential_threat",
+                "arg0": "tescoExpress",
+                "arg1": "coronavirus"
+            }
+        },
+        {
+            "id": 17,
+            "agent": "mike",
+            "nlInput": "i want to enter tescoExpress for 1 time",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "wantin",
+                "arg0": "tescoExpress",
+                "arg1": "1"
+            }
+        },
+        {
+            "id": 18,
+            "agent": "mike",
+            "nlInput": "a customer has entered tescoExpress",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "entered",
+                "arg0": "tescoExpress"
+            }
+        },
+        {
+            "id": 19,
+            "agent": "mike",
+            "nlInput": "i heard someone cough coronavirus in tescoExpress",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "hear_cough",
+                "arg0": "tescoExpress",
+                "arg1": "coronavirus"
+            }
+        },
+        {
+            "id": 20,
+            "agent": "mike",
+            "nlInput": "i have finished shopping in tescoExpress",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "finish_shopping",
+                "arg0": "tescoExpress"
+            }
+        },
+        {
+            "id": 21,
+            "agent": "john",
+            "nlInput": "there is another request for tescoExpress from mario",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "another_request",
+                "arg0": "tescoExpress",
+                "arg1": "mario"
+            }
+        },
+        {
+            "id": 22,
+            "agent": "rachel",
+            "nlInput": "you have to wait before entering tescoExpress",
+            "expected_nl": "",
+            "LogTranslation": {
+                "directive": "tell",
+                "functor": "wait",
+                "arg0": "tescoExpress"
+            }
+        },
+        {
+            "id": 23,
+            "agent": "rachel",
+            "nlInput": "Were you ordered to stand by and hold your horses outside of some shop?",
+            "expected_nl": "Yes, I was told to wait before entering tescoExpress.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "wait",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 24,
+            "agent": "mike",
+            "nlInput": "Has anybody been bugging you for access to tescoExpress, and if so, what's their attempt count?",
+            "expected_nl": "There is a request to enter tescoExpress for 1 time.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "wantin",
+                "arg0": "tescoExpress",
+                "arg1": "X"
+            }
+        },
+        {
+            "id": 25,
+            "agent": "mike",
+            "nlInput": "Did your ears catch the sound of someone spreading the coronavirus, and if so, at what location?",
+            "expected_nl": "Yes, I heard someone cough coronavirus in tescoExpress.",
+            "LogTranslation": {
+                "directive": "askOne",
+                "functor": "hear_cough",
+                "arg0": "X",
+                "arg1": "coronavirus"
+            }
+        },
+        {
+            "id": 26,
+            "agent": "john",
+            "nlInput": "tell me all the diseases you are infected with",
+            "expected_nl": "I am infected with: coronavirus, flu.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "infected",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 27,
+            "agent": "mike",
+            "nlInput": "what are all the current limits?",
+            "expected_nl": "The current limits are: 2, 5.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "limit",
+                "arg0": "X"
+            }
+        },
+        {
+            "id": 28,
+            "agent": "mike",
+            "nlInput": "tell me all the places that need sanitation",
+            "expected_nl": "The places that need sanitation are: tescoExpress.",
+            "LogTranslation": {
+                "directive": "askAll",
+                "functor": "sanitation",
+                "arg0": "X"
+            }
+        }
+    ]
+}
